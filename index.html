@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>超級瑪莉 2D 復刻版</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000; position: fixed; touch-action: none; }
+  #cv { position: absolute; inset: 0; display: block; touch-action: none; }
+  /* 觸控按鍵（只在觸控裝置顯示） */
+  #ctl { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+         font-family: system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+  #ctl.show { display: block; }
+  #ctl div { position: fixed; pointer-events: auto; display: flex; align-items: center; justify-content: center;
+             color: #fff; font-weight: 700; touch-action: none;
+             background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.35); border-radius: 50%; }
+  #ctl div.on { background: rgba(255,255,255,.4); }
+  #cL { left: max(12px, env(safe-area-inset-left)); bottom: 24px; width: 74px; height: 74px; font-size: 30px; }
+  #cR { left: calc(max(12px, env(safe-area-inset-left)) + 88px); bottom: 24px; width: 74px; height: 74px; font-size: 30px; }
+  #cB { right: calc(max(12px, env(safe-area-inset-right)) + 92px); bottom: 22px; width: 66px; height: 66px; font-size: 24px;
+        background: rgba(255,120,50,.28); }
+  #cA { right: max(12px, env(safe-area-inset-right)); bottom: 40px; width: 80px; height: 80px; font-size: 26px;
+        background: rgba(80,160,255,.28); }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="ctl">
+  <div id="cL">◀</div><div id="cR">▶</div>
+  <div id="cB">B</div><div id="cA">A</div>
+</div>
+<!-- 紅線：每次改版 ?v= 必須 +1，否則玩家看到舊版快取 -->
+<script src="levels.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>
