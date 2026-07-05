@@ -1,4 +1,6 @@
-// 驗關腳本：結構檢查 + 粗略 BFS 可通關性（模擬跳躍極限：上4格、走跳4格、助跑6格）
+// 驗關腳本：結構檢查 + 粗略 BFS 可通關性
+// v2 物理：跳高5格(160px)、助跑跳6格——本腳本刻意用較嚴的 v1 極限(上4格/跳6格)檢查，
+// 通過=保證有餘裕；若未來想用滿 v2 極限設計關卡，把下面 BFS 的 4 改 5 即可。
 // 用法：node tools/validate-levels.js（每次改 levels.js 之後必跑，見 HANDOFF §6）
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', 'levels.js'), 'utf8');
